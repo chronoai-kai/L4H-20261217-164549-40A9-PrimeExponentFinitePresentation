@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-164549-40A9-PrimeExponentFinitePresentation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "71c38342f9262ca7f5d2aeb73b7415d5e142fb5bb0bec4684468cb13c4ed5b04",
+      "source": {
+        "revision": "1305a11bad03b071885e494064fd552015e0e4ae",
+        "path": "README.md",
+        "sha256": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3",
+        "authors": [
+          "N. D. Gupta"
+        ],
+        "locator": "ConjectureBench, kourovka-main-14-035, statement.text, line 1 before the signature",
+        "prior_credit": "N. D. Gupta posed Problem 14.35 in the Kourovka Notebook. Bespoke Labs supplies the catalog record. Douglas and Mghirbi discuss infinite finitely presented groups with unbounded element orders."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must every finitely presented group $G$ of prime exponent be finite?",
+          "title": "Finitely presented groups of prime exponent",
+          "value": "If every nonidentity element has the same prime order, does a finite presentation force the group to be finite?"
+        },
+        "zh": {
+          "statement": "若有限呈示群 $G$ 的幂指数是素数，$G$ 一定是有限群吗？",
+          "title": "幂指数为素数的有限呈示群",
+          "value": "若所有非单位元的阶都是同一个素数，有限呈示能否保证群有限？"
+        }
+      }
+    }
+  }
 }
