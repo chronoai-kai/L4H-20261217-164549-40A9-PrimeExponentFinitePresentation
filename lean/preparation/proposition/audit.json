@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one element group enters the domain but has exponent one.",
+      "clause": "group",
+      "conclusion": "The final finiteness predicate uses this same carrier throughout.",
+      "definitions": "The group structure supplies multiplication, identity and inverses on that carrier.",
+      "dependencies": "Mathlib Group operations give the required natural power operation.",
+      "hypotheses": "No commutativity or residual finiteness is assumed in the group binder.",
+      "nonvacuity": "A cyclic group of order two supplies an ordinary group structure.",
+      "quantifiers": "Every carrier in an arbitrary universe and every group structure on it are considered.",
+      "scope_and_credit": "The unrestricted group domain matches the opening universal in problem 14.35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite generation alone provides no finiteness constraint on the relator set.",
+      "clause": "presentation",
+      "conclusion": "The implication only asks for finiteness when this presentation exists.",
+      "definitions": "A finite rank free group surjects with a finitely normally generated kernel.",
+      "dependencies": "The out projection of Group.IsFinitelyPresented gives the free group map and kernel condition.",
+      "hypotheses": "Finite normal generators encode the finite list of ordinary defining relations.",
+      "nonvacuity": "One generator with its square as a relator presents the cyclic group of order two.",
+      "quantifiers": "The presentation predicate is imposed separately for each choice of the group.",
+      "scope_and_credit": "The ordinary presentation requirement agrees with the first modifier of group in 14.35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The default zero for an absent exponent and the trivial exponent one both fail primality.",
+      "clause": "exponent",
+      "conclusion": "The prime condition restricts the premise of the implication to a common exponent.",
+      "definitions": "Monoid.exponent is the least positive common annihilating power when one exists.",
+      "dependencies": "Monoid.order_dvd_exponent forces each order to be one or the given prime.",
+      "hypotheses": "Primality of that natural number implies each nonidentity element has that same order.",
+      "nonvacuity": "In the group of order two the nonidentity element has order two and every square is trivial.",
+      "quantifiers": "A single prime works for all elements of a given group and can vary with the group.",
+      "scope_and_credit": "Problem 14.35 requires prime exponent. The element dependent powers in the periodic example are weaker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Elementwise torsion only makes each cyclic subgroup finite and does not imply the conclusion.",
+      "clause": "finite",
+      "conclusion": "The conclusion concerns all elements of the group together without a numerical bound.",
+      "definitions": "Finite on the carrier means that its elements form a finite set.",
+      "dependencies": "Mathlib Finite expresses finiteness without choosing an enumeration of the carrier.",
+      "hypotheses": "No finite quotient or separation property is needed as an additional premise.",
+      "nonvacuity": "The cyclic example of order two satisfies both premises and is finite.",
+      "quantifiers": "The conclusion holds for each group satisfying both specified predicates.",
+      "scope_and_credit": "The last word of question 14.35 asks for exactly this positive conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a21ab26ae38a66ff76e544c321ae87e3f57581b1c4e16df13f8ba068678198c1",
+  "repository": "lean4human/L4H-20261217-164549-40A9-PrimeExponentFinitePresentation",
+  "reviewer_operation": "site-review-Kc5ydoC3fbpDTREzINqql-ztIx1H_iFiivFdcImhtiE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single question universally quantifies over abstract groups. Its two restrictions are precisely the existence of a finite ordinary presentation and primality of the common exponent. The conclusion concerns finiteness of the entire carrier, with no residual finiteness hypothesis or uniform cardinality bound.",
+  "source_digest": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3",
+  "target_id": "proposition"
+}

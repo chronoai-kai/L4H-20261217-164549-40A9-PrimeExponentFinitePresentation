@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "group",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type*) [Group G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finitely presented",
+      "id": "presentation",
+      "lean_fragment": "Group.IsFinitelyPresented G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime exponent",
+      "id": "exponent",
+      "lean_fragment": "(Monoid.exponent G).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite?",
+      "id": "finite",
+      "lean_fragment": "Finite G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1305a11bad03b071885e494064fd552015e0e4ae",
+  "reading": {
+    "en": {
+      "contribution": "If every nonidentity element has the same prime order, does a finite presentation force the group to be finite?",
+      "credit": "N. D. Gupta posed Problem 14.35 in the Kourovka Notebook. Bespoke Labs supplies the catalog record. Douglas and Mghirbi discuss infinite finitely presented groups with unbounded element orders.",
+      "motivation": "The Burnside question asks how relations on element orders constrain the size of a group. Here the group must also admit an ordinary finite presentation.",
+      "statement": "Must every finitely presented group $G$ of prime exponent be finite?",
+      "title": "Finitely presented groups of prime exponent"
+    },
+    "zh": {
+      "contribution": "若所有非单位元的阶都是同一个素数，有限呈示能否保证群有限？",
+      "credit": "N. D. Gupta 在《考罗夫卡笔记》中提出第 14.35 题。单题目录由 Bespoke Labs 提供。Douglas 和 Mghirbi 讨论了元素阶无统一上界的无限有限呈示群。",
+      "motivation": "伯恩赛德问题研究元素阶的限制怎样影响群的大小。这里还要求整个群能用有限个生成元和有限条关系来定义。",
+      "statement": "若有限呈示群 $G$ 的幂指数是素数，$G$ 一定是有限群吗？",
+      "title": "幂指数为素数的有限呈示群"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-164549-40A9-PrimeExponentFinitePresentation",
+  "review_scope": {
+    "boundary_cases": "The trivial group has exponent one. An unbounded set of element orders gives exponent zero in Mathlib. Neither value is prime. The question does not assume residual finiteness.",
+    "correspondence": {
+      "conclusion": "The underlying type of the group is finite.",
+      "correspondence": "For every group, the two hypotheses imply finiteness. Primality excludes exponent zero and exponent one.",
+      "definitions": "Finite presentation uses a free group on finitely many letters with a finitely normally generated kernel. The exponent is the least common positive power annihilating every element, when one exists.",
+      "hypotheses": "A finite presentation uses finitely many generators and finitely many defining relations in the category of groups. The exponent of $G$ is the least positive integer $n$ such that $x^n=1$ for every $x\\in G$. Here this integer exists and is a prime $p$.",
+      "reviewer": "site-review-Kc5ydoC3fbpDTREzINqql-ztIx1H_iFiivFdcImhtiE",
+      "scope": "The condition uses a single prime for the entire group. Having finite prime-power order separately for each element would allow unbounded orders.",
+      "source_statement": "Is every finitely presented group of prime exponent finite?"
+    },
+    "dependencies": "Mathlib Group.IsFinitelyPresented and Monoid.exponent.",
+    "domains": "All abstract groups in arbitrary universes. The prime may depend on the group.",
+    "nonvacuity": "The cyclic group of order two has a finite presentation and exponent two.",
+    "preparer": "site-publication-1305a11bad03b071885e494064fd552015e0e4ae",
+    "reviewer": "site-review-Kc5ydoC3fbpDTREzINqql-ztIx1H_iFiivFdcImhtiE",
+    "source_sha256": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3",
+    "target_digest": "71c38342f9262ca7f5d2aeb73b7415d5e142fb5bb0bec4684468cb13c4ed5b04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. D. Gupta"
+    ],
+    "locator": "ConjectureBench, kourovka-main-14-035, statement.text, line 1 before the signature",
+    "path": "README.md",
+    "prior_credit": "N. D. Gupta posed Problem 14.35 in the Kourovka Notebook. Bespoke Labs supplies the catalog record. Douglas and Mghirbi discuss infinite finitely presented groups with unbounded element orders.",
+    "revision": "1305a11bad03b071885e494064fd552015e0e4ae",
+    "sha256": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3"
+  },
+  "source_digest": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3",
+  "sources": {
+    "README.md": {
+      "sha256": "d8566ada00bb1f6aa94acb79b986858e9e8cdfb5d087ee704d6f316608ed28f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.FinitelyPresentedGroup\nimport Mathlib.GroupTheory.Exponent\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G], Group.IsFinitelyPresented G →\n    (Monoid.exponent G).Prime → Finite G",
+    "state": "preparing",
+    "target_digest": "71c38342f9262ca7f5d2aeb73b7415d5e142fb5bb0bec4684468cb13c4ed5b04"
+  },
+  "target_id": "proposition"
+}
